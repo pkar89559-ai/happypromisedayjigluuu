@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Promise Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:Poppins;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3,#ff4d6d);
+    overflow-x:hidden;
+    color:white;
+    text-align:center;
+}
+
+/* Heading */
+h1{
+    font-family:'Great Vibes';
+    font-size:55px;
+    margin-top:20px;
+}
+
+/* Glass Container */
+.container{
+    margin:30px auto;
+    width:90%;
+    max-width:500px;
+    padding:25px;
+    border-radius:25px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.15);
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* Promise Cards */
+.card{
+    background:rgba(255,255,255,0.2);
+    margin:15px 0;
+    padding:15px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.3);
+}
+
+.card:hover{
+    transform:scale(1.05);
+    background:rgba(255,255,255,0.3);
+}
+
+.message{
+    display:none;
+    margin-top:10px;
+}
+
+/* Button */
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    background:white;
+    color:#ff4d6d;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.popup-content{
+    background:white;
+    color:#ff4d6d;
+    padding:30px;
+    border-radius:20px;
+    width:80%;
+    max-width:400px;
+}
+
+/* Typing */
+.typing{
+    overflow:hidden;
+    border-right:3px solid #ff4d6d;
+    white-space:nowrap;
+    animation: typing 4s steps(40,end);
+}
+
+@keyframes typing{
+    from{width:0}
+    to{width:100%}
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+
+/* Slideshow */
+.slideshow{
+    margin-top:25px;
+}
+
+.slideshow img{
+    width:220px;
+    height:260px;
+    border-radius:20px;
+    object-fit:cover;
+    box-shadow:0 0 20px pink;
+}
+
+/* Love Counter */
+.counter{
+    font-size:22px;
+    margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Happy Promise Day ❤️</h1>
+
+<!-- Music -->
+<audio controls autoplay loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<div class="counter">
+Together Forever ❤️ <br>
+<span id="loveCount">0</span> Seconds of Love
+</div>
+
+<!-- Promise Cards -->
+
+<div class="card" onclick="toggle(this)">
+💖 Promise 1
+<div class="message">I promise to always respect you and care for you.</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+🌸 Promise 2
+<div class="message">I promise to support you in every situation.</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+🌈 Promise 3
+<div class="message">I promise to keep you smiling always.</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+⭐ Promise 4
+<div class="message">I promise to stay loyal and honest forever.</div>
+</div>
+
+<button onclick="showPopup()">Open Final Promise 🎁</button>
+
+<!-- Slideshow -->
+<div class="slideshow">
+<img id="slide" src="photo1.jpg">
+</div>
+
+</div>
+
+<!-- Popup -->
+
+<div class="popup" id="popup">
+<div class="popup-content">
+<h2>My Final Promise ❤️</h2>
+
+<p id="typingText"></p>
+
+<button onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<script>
+
+/* Toggle Promise */
+function toggle(card){
+    let msg = card.querySelector(".message");
+    msg.style.display = msg.style.display === "block" ? "none" : "block";
+}
+
+/* Final Promise FIXED */
+function showPopup(){
+    let popup = document.getElementById("popup");
+    popup.style.display="flex";
+
+    let text="No matter what happens, I promise to always stand beside you and never leave your side ❤️";
+    let i=0;
+    let typing=document.getElementById("typingText");
+    typing.innerHTML="";
+    
+    let typeEffect=setInterval(()=>{
+        typing.innerHTML+=text.charAt(i);
+        i++;
+        if(i>text.length) clearInterval(typeEffect);
+    },50);
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+/* Floating Hearts */
+function createHeart(){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*20+15+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,400);
+
+/* Slideshow */
+let images=["photo1.jpg","photo2.jpg","photo3.jpg"];
+let index=0;
+
+setInterval(()=>{
+    index=(index+1)%images.length;
+    document.getElementById("slide").src=images[index];
+},3000);
+
+/* Love Counter */
+let seconds=0;
+setInterval(()=>{
+    seconds++;
+    document.getElementById("loveCount").innerText=seconds;
+},1000);
+
+</script>
+
+</body>
+</html>
